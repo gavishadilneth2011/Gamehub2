@@ -7,84 +7,177 @@
 <link rel="icon" type="image/x-icon" href="../assets/fighting game logo.png">
 <style>
   :root{
-    --bg-deep:#0a0714;
-    --bg-mid:#160e2b;
+    --bg-deep:#060514;
+    --bg-mid:#0f1233;
     --p1:#2fd8ff;
     --p2:#c34bff;
     --gold:#ffd23f;
-    --ink:#eaf6ff;  
+    --ink:#eaf6ff;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;
     font-family:'Segoe UI',system-ui,sans-serif;}
-  #root{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;}
+  #root{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+  /* fixed 1000x562 design, scaled to fit any screen by script */
   #stage{
-    position:relative;width:1000px;max-width:100vw;height:562px;max-height:100vh;
-    background:radial-gradient(ellipse at 50% 20%, #26134a 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
-    overflow:hidden;border-top:2px solid rgba(255,255,255,.06);border-bottom:4px solid #000;
-    box-shadow:0 0 80px rgba(150,80,255,.15), 0 0 0 1px rgba(255,255,255,.04);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-    overflow-y:auto;padding:20px 0;
+    position:relative;flex:none;width:1000px;height:562px;overflow:hidden;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 45%, rgba(60,70,190,.35), transparent 70%),
+      radial-gradient(ellipse at 50% 20%, #1c1f5a 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
+    box-shadow:0 0 80px rgba(110,90,255,.22), 0 0 0 1px rgba(255,255,255,.05);
+    transform-origin:center center;
   }
-  .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 30px rgba(0,0,0,.65);}
-  .scanlines{position:absolute;inset:0;pointer-events:none;opacity:.05;
+  /* background decoration */
+  .bg-grid{position:absolute;inset:0;opacity:.12;
+  
+    background-image:linear-gradient(rgba(120,140,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.5) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);}
+  .ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;}
+  .ring.a{width:300px;height:300px;border:2px solid rgba(110,130,255,.22);}
+  .ring.b{width:380px;height:380px;border:1px dashed rgba(110,130,255,.18);animation:spin 40s linear infinite;}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  .beam{position:absolute;top:-20%;width:180px;height:140%;opacity:.16;filter:blur(18px);pointer-events:none;}
+  .beam.l{left:-30px;background:linear-gradient(90deg,transparent,var(--p1),transparent);transform:rotate(14deg);}
+  .beam.r{right:-30px;background:linear-gradient(90deg,transparent,var(--p2),transparent);transform:rotate(-14deg);}
+  .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px 36px rgba(0,0,0,.7);z-index:20;}
+  .scanlines{position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:21;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay;}
 
-  .title-eyebrow{font-size:12px;letter-spacing:5px;color:#9d8bc4;text-transform:uppercase;margin:0;}
-  .title-main{font-size:28px;font-weight:900;letter-spacing:4px;margin:0 0 2px;
+  /* title */
+  .title{position:absolute;top:14px;left:0;right:0;text-align:center;z-index:5;}
+  .title-eyebrow{font-size:10px;letter-spacing:5px;color:#8f9be0;text-transform:uppercase;margin:0 0 2px;}
+  .title-main{font-size:30px;font-weight:900;letter-spacing:6px;margin:0;font-style:italic;
     background:linear-gradient(90deg,var(--p1),#fff 50%,var(--p2));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 18px rgba(150,120,255,.5));}
+    filter:drop-shadow(0 0 16px rgba(150,120,255,.6));}
 
-  .columns{display:flex;gap:32px;}
-  .column{display:flex;flex-direction:column;align-items:center;gap:8px;}
-  .col-label{font-size:12px;letter-spacing:3px;font-weight:800;}
-  .p1side .col-label{color:var(--p1);text-shadow:0 0 8px var(--p1);}
-  .p2side .col-label{color:var(--p2);text-shadow:0 0 8px var(--p2);}
+  /* hero previews */
+  .hero{position:absolute;bottom:62px;width:310px;height:340px;z-index:2;pointer-events:none;}
+  .hero.p1{left:-60px;}
+  .hero.p2{right:-60px;}
+  .hero .glow{position:absolute;left:50%;bottom:8px;width:250px;height:60px;transform:translateX(-50%);border-radius:50%;
+    animation:pulse 2.4s ease-in-out infinite;}
+  .hero.p1 .glow{background:radial-gradient(ellipse,rgba(47,216,255,.85),rgba(47,216,255,.15) 55%,transparent 72%);box-shadow:0 0 60px rgba(47,216,255,.4);}
+  .hero.p2 .glow{background:radial-gradient(ellipse,rgba(195,75,255,.85),rgba(195,75,255,.15) 55%,transparent 72%);box-shadow:0 0 60px rgba(195,75,255,.4);}
+  .hero .aura{position:absolute;left:50%;bottom:30px;width:210px;height:300px;transform:translateX(-50%);filter:blur(34px);opacity:.28;}
+  .hero.p1 .aura{background:linear-gradient(transparent,var(--p1));}
+  .hero.p2 .aura{background:linear-gradient(transparent,var(--p2));}
+  @keyframes pulse{50%{opacity:.6;transform:translateX(-50%) scale(.94);}}
+  .hero .sprite{position:absolute;left:50%;bottom:20px;width:300px;height:300px;margin-left:-150px;
+    background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6));}
+  .hero.p2 .sprite{transform:scaleX(-1);}
 
-  .cards{display:flex;flex-wrap:wrap;gap:8px;width:224px;justify-content:center;}
-  .card{width:108px;padding:8px 6px 9px;border-radius:10px;cursor:pointer;
-    border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);
-    display:flex;flex-direction:column;align-items:center;gap:5px;
-    transition:border-color .15s, box-shadow .15s, transform .1s;}
-  .card:hover{transform:translateY(-3px);}
-  .p1side .card.selected{border-color:var(--p1);box-shadow:0 0 20px rgba(47,216,255,.5), inset 0 -14px 24px rgba(47,216,255,.12);}
-  .p2side .card.selected{border-color:var(--p2);box-shadow:0 0 20px rgba(195,75,255,.5), inset 0 -14px 24px rgba(195,75,255,.12);}
-  .portrait{width:74px;height:74px;background-repeat:no-repeat;image-rendering:pixelated;}
-  .card .cname{font-size:10px;letter-spacing:1px;font-weight:700;color:var(--ink);}
+  /* roster grids */
+  .roster{position:absolute;top:96px;z-index:4;}
+  .roster.p1side{left:238px;}
+  .roster.p2side{left:566px;}
+  .col-label{font-size:11px;letter-spacing:4px;font-weight:800;margin:0 0 8px;text-align:center;}
+  .p1side .col-label{color:var(--p1);text-shadow:0 0 10px var(--p1);}
+  .p2side .col-label{color:var(--p2);text-shadow:0 0 10px var(--p2);}
+  .cards{display:grid;grid-template-columns:repeat(2,96px);gap:10px;}
 
-  .btn{font-family:inherit;font-weight:800;letter-spacing:2px;font-size:15px;
-    padding:11px 30px;border-radius:8px;border:none;cursor:pointer;
+  .card{position:relative;width:96px;height:112px;cursor:pointer;overflow:hidden;
+    transform:skewX(-6deg);border:2px solid rgba(255,255,255,.14);border-radius:4px;
+    background:linear-gradient(160deg,rgba(80,90,200,.28),rgba(10,10,40,.85));
+    transition:transform .12s,border-color .15s,box-shadow .15s,filter .15s;filter:brightness(.8);}
+  .card:hover{transform:skewX(-6deg) translateY(-4px);filter:brightness(1.1);}
+  .card .inner{position:absolute;inset:-4px -12px;transform:skewX(6deg);}
+  .card .portrait{position:absolute;left:50%;top:6px;width:120px;height:120px;transform:translateX(-50%);
+    background-repeat:no-repeat;image-rendering:pixelated;}
+  .card .cname{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 6px;text-align:center;
+    font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--ink);
+    background:linear-gradient(transparent,rgba(5,5,25,.95) 70%);}
+  .p1side .card.selected{border-color:var(--p1);filter:brightness(1.15);
+    box-shadow:0 0 22px rgba(47,216,255,.65), inset 0 -18px 28px rgba(47,216,255,.18);}
+  .p2side .card.selected{border-color:var(--p2);filter:brightness(1.15);
+    box-shadow:0 0 22px rgba(195,75,255,.65), inset 0 -18px 28px rgba(195,75,255,.18);}
+  .card.selected::after{content:attr(data-tag);position:absolute;top:0;left:0;padding:2px 8px 2px 10px;
+    font-size:9px;font-weight:900;letter-spacing:1px;color:#050518;transform:skewX(6deg);transform-origin:left top;}
+  .p1side .card.selected::after{background:var(--p1);}
+  .p2side .card.selected::after{background:var(--p2);}
+
+  /* VS */
+  .vs{position:absolute;left:50%;top:238px;transform:translate(-50%,-50%);z-index:3;text-align:center;pointer-events:none;}
+  .vs .bolt{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);opacity:.9;}
+  .vs-text{position:relative;font-size:84px;font-weight:900;font-style:italic;letter-spacing:-4px;line-height:1;
+    background:linear-gradient(180deg,#fff6bf 0%,var(--gold) 45%,#ff9a1f 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 0 #8a4b00) drop-shadow(0 0 22px rgba(255,190,50,.65));
+    animation:vsPulse 2s ease-in-out infinite;}
+  @keyframes vsPulse{50%{transform:scale(1.07);}}
+
+  /* name plates */
+  .plate{position:absolute;bottom:16px;z-index:6;min-width:190px;padding:7px 28px 8px;}
+  .plate.p1{left:22px;transform:skewX(-10deg);background:linear-gradient(90deg,rgba(47,216,255,.05),rgba(47,216,255,.45));border-left:4px solid var(--p1);}
+  .plate.p2{right:22px;transform:skewX(-10deg);background:linear-gradient(90deg,rgba(195,75,255,.45),rgba(195,75,255,.05));border-right:4px solid var(--p2);text-align:right;}
+  .plate > *{transform:skewX(10deg);}
+  .plate .pname{display:block;font-size:24px;font-weight:900;font-style:italic;letter-spacing:2px;color:#fff;text-shadow:0 0 14px currentColor;}
+  .plate .ptag{display:block;font-size:10px;font-weight:800;letter-spacing:4px;margin-top:1px;}
+  .plate.p1 .ptag{color:var(--p1);}
+  .plate.p2 .ptag{color:var(--p2);}
+
+  /* fight button */
+  .btn{position:absolute;left:50%;bottom:26px;transform:translateX(-50%) skewX(-10deg);z-index:7;
+    font-family:inherit;font-weight:900;letter-spacing:4px;font-size:18px;
+    padding:13px 54px;border-radius:6px;border:2px solid rgba(255,255,255,.5);cursor:pointer;
     background:linear-gradient(90deg,var(--p1),var(--p2));color:#0a0714;
-    box-shadow:0 0 24px rgba(150,120,255,.4);transition:transform .12s;}
-  .btn:hover{transform:translateY(-2px) scale(1.04);}
-  .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+    box-shadow:0 0 30px rgba(150,120,255,.6);transition:transform .12s, box-shadow .12s;}
+  .btn span{display:inline-block;transform:skewX(10deg);}
+  .btn:hover{transform:translateX(-50%) skewX(-10deg) translateY(-3px) scale(1.05);box-shadow:0 0 44px rgba(190,140,255,.9);}
+  .btn:disabled{opacity:.35;cursor:not-allowed;}
+
   .hub-back{position:absolute;top:14px;left:14px;font-family:inherit;font-weight:800;
-    letter-spacing:1px;font-size:12px;padding:8px 14px;border-radius:8px;
-    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);
-    color:#eaf6ff;cursor:pointer;text-decoration:none;z-index:5;}
+    letter-spacing:1px;font-size:11px;padding:8px 14px;border-radius:8px;
+    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);
+    color:#eaf6ff;cursor:pointer;text-decoration:none;z-index:30;}
   .hub-back:hover{border-color:var(--p2);color:var(--p2);}
 </style>
 </head>
 <body>
 <div id="root">
   <div id="stage">
-    <a class="hub-back" href="../game-hub.html">◀ GAME HUB</a>
-    <p class="title-eyebrow">LOCAL 1V1 · SAME KEYBOARD</p>
-    <h1 class="title-main">CHOOSE YOUR FIGHTER</h1>
+    <div class="bg-grid"></div>
+    <div class="beam l"></div><div class="beam r"></div>
+    <div class="ring a"></div><div class="ring b"></div>
 
-    <div class="columns">
-      <div class="column p1side">
-        <div class="col-label">PLAYER 1</div>
-        <div class="cards" id="p1cards"></div>
-      </div>
-      <div class="column p2side">
-        <div class="col-label">PLAYER 2</div>
-        <div class="cards" id="p2cards"></div>
-      </div>
+      <a class="hub-back" href="../../../dashboard.php">◀ GAME HUB</a>
+
+    <div class="title">
+      <p class="title-eyebrow">LOCAL 1V1 · SAME KEYBOARD</p>
+      <h1 class="title-main">CHOOSE YOUR FIGHTER</h1>
     </div>
 
-    <button class="btn" id="goBtn">FIGHT</button>
+    <div class="hero p1">
+      <div class="aura"></div><div class="glow"></div>
+      <div class="sprite" id="p1hero"></div>
+    </div>
+    <div class="hero p2">
+      <div class="aura"></div><div class="glow"></div>
+      <div class="sprite" id="p2hero"></div>
+    </div>
+
+    <div class="roster p1side">
+      <div class="col-label">PLAYER 1</div>
+      <div class="cards" id="p1cards"></div>
+    </div>
+    <div class="roster p2side">
+      <div class="col-label">PLAYER 2</div>
+      <div class="cards" id="p2cards"></div>
+    </div>
+
+    <div class="vs">
+      <svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="62,2 30,52 48,52 38,98 74,40 54,40" fill="rgba(255,210,63,.35)"/>
+      </svg>
+      <div class="vs-text">VS</div>
+    </div>
+    <div class="plate p1"><span class="pname" id="p1name">—</span><span class="ptag">PLAYER 1</span></div>
+    <div class="plate p2"><span class="pname" id="p2name">—</span><span class="ptag">PLAYER 2</span></div>
+
+    <button class="btn" id="goBtn"><span>FIGHT</span></button>
+
     <div class="vignette"></div>
     <div class="scanlines"></div>
   </div>
@@ -94,11 +187,6 @@
 (function(){
   "use strict";
 
-  // only need the idle strip for portraits here
-  //
-  // Knight1 / Knight2 / Knight3 removed and replaced with the three
-  // vampire-pack characters (same keys used in index2.html's CHAR_SHEETS,
-  // so selection carries straight through with no extra mapping step).
   const ROSTER = {
     shinobi:     {label:'SHINOBI',      src:'../assets/sprites/Shinobi/Idle.png',           frames:6},
     samurai:     {label:'SAMURAI',      src:'../assets/sprites/Samurai/Idle.png',           frames:6},
@@ -109,11 +197,6 @@
   };
   const KEYS = Object.keys(ROSTER);
 
-  // Selection is passed forward via URL params (?p1=...&p2=...), same as
-  // before. It's now also mirrored into localStorage under this key, so
-  // that if you land here fresh (no URL params — e.g. typed the URL by
-  // hand, or a bookmark) the screen still remembers the last pair you
-  // picked instead of always resetting to shinobi/samurai.
   const STORE_KEY = 'neonArenaSelection';
   function loadStoredSelection(){
     try{
@@ -136,34 +219,61 @@
   };
   saveSelection();
 
-  function paintPortrait(el, key){
+  // ---- sprite painting + idle animation ----
+  // every animated element carries data-frames / data-size; one ticker steps them all
+  function paintSprite(el, key, size){
     const c = ROSTER[key];
     el.style.backgroundImage = "url('"+c.src+"')";
+    el.style.backgroundSize = (c.frames*size)+'px '+size+'px';
+    el.dataset.frames = c.frames;
+    el.dataset.size = size;
     el.style.backgroundPosition = '0px 0px';
-    el.style.backgroundSize = (c.frames*74)+'px 74px';
+  }
+  let tick = 0;
+  setInterval(()=>{
+    tick++;
+    document.querySelectorAll('[data-frames]').forEach(el=>{
+      const f = +el.dataset.frames, s = +el.dataset.size;
+      el.style.backgroundPosition = (-(tick % f) * s)+'px 0px';
+    });
+  }, 140);
+
+  // ---- hero previews + name plates ----
+  function updatePreview(){
+    paintSprite(document.getElementById('p1hero'), picked.p1, 300);
+    paintSprite(document.getElementById('p2hero'), picked.p2, 300);
+    document.getElementById('p1name').textContent = ROSTER[picked.p1].label;
+    document.getElementById('p2name').textContent = ROSTER[picked.p2].label;
   }
 
+  // ---- roster cards ----
   function buildColumn(containerId, side){
     const container = document.getElementById(containerId);
     KEYS.forEach(key=>{
       const card = document.createElement('div');
       card.className = 'card'+(picked[side]===key?' selected':'');
       card.dataset.key = key;
+      card.dataset.tag = side === 'p1' ? 'P1' : 'P2';
+
+      const inner = document.createElement('div');
+      inner.className = 'inner';
 
       const portrait = document.createElement('div');
       portrait.className = 'portrait';
-      paintPortrait(portrait, key);
+      paintSprite(portrait, key, 120);
 
       const name = document.createElement('div');
       name.className = 'cname';
       name.textContent = ROSTER[key].label;
 
-      card.appendChild(portrait);
-      card.appendChild(name);
+      inner.appendChild(portrait);
+      inner.appendChild(name);
+      card.appendChild(inner);
       card.addEventListener('click', ()=>{
         picked[side] = key;
         [...container.children].forEach(c=>c.classList.toggle('selected', c.dataset.key===key));
         saveSelection();
+        updatePreview();
       });
       container.appendChild(card);
     });
@@ -171,12 +281,22 @@
 
   buildColumn('p1cards','p1');
   buildColumn('p2cards','p2');
+  updatePreview();
 
   document.getElementById('goBtn').addEventListener('click', ()=>{
     saveSelection();
     const params = new URLSearchParams({ p1: picked.p1, p2: picked.p2 });
     location.href = './index2.html?'+params.toString();
   });
+
+  // ---- scale the 1000x562 stage to fit any screen ----
+  const stage = document.getElementById('stage');
+  function fit(){
+    const s = Math.min(window.innerWidth/1000, window.innerHeight/562);
+    stage.style.transform = 'scale('+s+')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
 })();
 </script>
 </body>

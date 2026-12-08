@@ -337,6 +337,7 @@ $firstLetter = strtoupper(substr($username, 0, 1));
         <div class="tool-right">
           <span class="pill">2 games · 1 playable</span>
           <span class="btn-add">+ More soon</span>
+
         </div>
       </div>
 

@@ -27,6 +27,13 @@ $notice = $status === 'deleted'
 <meta name="theme-color" content="#0b0b17">
 <title>Game Hub | Login</title>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/arena-bg.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 <style>
   :root {
     --bg: #0b0b17;
@@ -143,6 +150,7 @@ $notice = $status === 'deleted'
 </style>
 </head>
 <body class="reg">
+<div class="arena-bg" id="arenaBg" aria-hidden="true"></div>
 <div class="shell">
 
   <aside class="promo">
@@ -223,5 +231,6 @@ $notice = $status === 'deleted'
   });
 })();
 </script>
+<script type="module" src="js/arena-init.js"></script>
 </body>
 </html>

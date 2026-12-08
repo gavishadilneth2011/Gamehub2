@@ -1,0 +1,32 @@
+/* assets/css/arena-bg.css  (GD Hub arena background layer) */
+.arena-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;              /* login .shell is z-index:1, so it always sits above */
+  pointer-events: none;    /* never blocks clicks, typing or focus */
+  overflow: hidden;
+  opacity: .85;
+}
+.arena-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* vignette keeps the edges dark and the form readable */
+.arena-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(11,11,23,0) 35%, rgba(11,11,23,.75) 100%);
+  pointer-events: none;
+}
+/* static fallback if WebGL is unavailable or the context is lost */
+.arena-bg.arena-fallback {
+  background:
+    radial-gradient(circle at 25% 70%, rgba(124,92,255,.28), transparent 45%),
+    radial-gradient(circle at 75% 70%, rgba(34,211,238,.22), transparent 45%),
+    linear-gradient(180deg, #0b0b17 0%, #0a1030 100%);
+}
+.arena-bg.arena-fallback canvas { display: none; }
