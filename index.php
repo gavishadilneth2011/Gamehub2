@@ -77,11 +77,54 @@ $notice = $status === 'deleted'
     background: linear-gradient(160deg, rgba(124,92,255,.35), rgba(34,211,238,.12));
     border-right: 1px solid var(--card-border);
   }
-  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; letter-spacing: .3px; }
-  .logo-badge {
-    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 24px rgba(124,92,255,.5);
-  }
+/* DINØX BRAND LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.logo img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 12px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, .3));
+}
+
+.logo-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+.logo-name strong {
+    font-size: 2rem;
+    font-weight: 950;
+    letter-spacing: 3px;
+    line-height: 1;
+    background: linear-gradient(
+        100deg,
+        #ffffff 10%,
+        #22d3ee 55%,
+        #a78bfa 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 22px rgba(34, 211, 238, .15);
+}
+
+.logo-name span {
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #22d3ee;
+}
   .promo h2 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 10px; }
   .promo p { color: var(--muted); margin: 0; line-height: 1.6; }
   .tagline { font-size: .72rem; letter-spacing: .2em; font-weight: 700; color: rgba(255,255,255,.55); }
@@ -153,14 +196,26 @@ $notice = $status === 'deleted'
 <div class="arena-bg" id="arenaBg" aria-hidden="true"></div>
 <div class="shell">
 
-  <aside class="promo">
-    <div class="logo"><span class="logo-badge">🎮</span> GD Hub</div>
-    <div>
-      <h2>Good to see you again, player.</h2>
-      <p>Pick up where you left off, check your scores and jump straight back into the action.</p>
+ <aside class="promo">
+
+    <div class="logo">
+        <img src="assets\gamuhublogo1.jpg"
+             alt="DINØX Logo">
+
+        <div class="logo-name">
+            <strong>DINØX</strong>
+            <span>GAME HUB</span>
+        </div>
     </div>
+
+    <div>
+        <h2>Good to see you again, player.</h2>
+        <p>Pick up where you left off, check your scores and jump straight back into the action.</p>
+    </div>
+
     <div class="tagline">PLAY. COMPETE. CONQUER.</div>
-  </aside>
+
+</aside>
 
   <main class="panel">
     <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
@@ -205,7 +260,7 @@ $notice = $status === 'deleted'
     </form>
 
     <p class="switch">New here? <a href="register.php">Create an account</a></p>
-    <p class="foot">GAME HUB · PLAY. COMPETE. CONQUER.</p>
+    <p class="foot">DINØX. PLAY. COMPETE. CONQUER.</p>
   </main>
 </div>
 
