@@ -10,7 +10,7 @@ if (el) {
 
     if (arena) {
       addFighters(arena, {
-        // GLB models add කරන වෙලාවට මෙතැන configure කරමු.
+
       }).catch((err) => {
         console.warn('[arena] Fighters failed:', err);
       });

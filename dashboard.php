@@ -186,7 +186,6 @@ $firstLetter = strtoupper(substr($username, 0, 1));
   .arrows { display: flex; gap: 8px; }
   .arrows i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; font-style: normal; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
 
-  /* ---------- developer ---------- */
   .dev {
     margin-top: 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
     padding: clamp(22px, 4vw, 36px); border-radius: 22px; position: relative; overflow: hidden;
